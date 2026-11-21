@@ -16,30 +16,8 @@ import BookingForm from "@/components/BookingForm";
 import TestimonialsSlider from "@/components/TestimonialsSlider";
 
 export default function HomePage() {
-  // Track length slider state for Section 5
-  const [trackLength, setTrackLength] = useState<number>(3.5);
-  const [activeFabric, setActiveFabric] = useState<string>("Linen Sheers");
-
   // FAQ open item state for Section 7
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const getDurationText = (val: number) => {
-    if (val <= 2) return "Approx. 30 - 45 minutes on-site";
-    if (val <= 5) return "Approx. 45 - 60 minutes on-site";
-    if (val <= 8) return "Approx. 75 - 90 minutes on-site";
-    return "Approx. 2 - 2.5 hours on-site";
-  };
-
-  const getEstimatedCost = (val: number, fabric: string) => {
-    let baseRate = 45;
-    if (fabric === "Linen Sheers") baseRate = 50;
-    if (fabric === "Thermal Blackout") baseRate = 55;
-    if (fabric === "Luxury Velvet") baseRate = 65;
-    if (fabric === "Roman Blinds") baseRate = 40;
-    const estMin = Math.round(val * baseRate * 0.9);
-    const estMax = Math.round(val * baseRate * 1.2);
-    return `$${estMin} – $${estMax} AUD`;
-  };
 
   return (
     <div className="flex flex-col w-full">
@@ -413,89 +391,6 @@ export default function HomePage() {
         </div>
       </section>
 
-
-      {/* SECTION 5: FABRIC ESTIMATE SLIDER ("MEASURE YOUR WINDOWS") */}
-      <section className="w-full max-w-[1240px] mx-auto px-4 md:px-6 py-10">
-        <div className="p-8 lg:p-12 rounded-3xl bg-white shadow-md border border-primary/10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="text-xs uppercase text-secondary font-semibold">WINDOW PLANNER</span>
-              <h2 className="font-headline text-3xl font-bold text-primary">Measure Your Windows</h2>
-              <p className="text-xs text-on-surface-variant leading-relaxed">
-                Get a rough idea of how long your job will take. Our team checks everything on the day and gives you a fixed quote before starting.
-              </p>
-              <div className="flex items-center gap-2 text-tertiary text-xs font-semibold">
-                <span className="material-symbols-outlined text-base">info</span>
-                <span>Free quote, no obligation</span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 bg-surface-container p-6 lg:p-8 rounded-2xl space-y-6">
-              {/* Track Width Slider */}
-              <div className="space-y-2">
-                <div className="flex justify-between items-center text-primary">
-                  <label className="text-xs font-bold">Estimated Track Length</label>
-                  <span className="font-headline text-xl font-bold text-secondary">
-                    {trackLength} {trackLength === 1 ? "metre" : "metres"}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min="1"
-                  max="12"
-                  step="0.5"
-                  value={trackLength}
-                  onChange={(e) => setTrackLength(parseFloat(e.target.value))}
-                  className="w-full h-2 bg-outline-variant rounded-lg appearance-none cursor-pointer accent-secondary"
-                />
-                <div className="flex justify-between text-[11px] text-on-surface-variant font-medium">
-                  <span>1m (Single window)</span>
-                  <span>6m (Triple stacker)</span>
-                  <span>12m+ (Whole house)</span>
-                </div>
-              </div>
-
-              {/* Fabric Category Select Chips */}
-              <div className="space-y-2">
-                <label className="text-xs text-primary font-bold block">Fabric Style</label>
-                <div className="flex flex-wrap gap-2">
-                  {["Linen Sheers", "Thermal Blackout", "Luxury Velvet", "Roman Blinds"].map((chip) => (
-                    <button
-                      key={chip}
-                      type="button"
-                      onClick={() => setActiveFabric(chip)}
-                      className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${activeFabric === chip
-                          ? "bg-primary text-white shadow-sm"
-                          : "bg-white text-on-surface hover:bg-surface-container border border-outline-variant"
-                        }`}
-                    >
-                      {chip}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Output summary indicator */}
-              <div className="p-4 rounded-xl bg-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-primary/10">
-                <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-secondary">schedule</span>
-                  <div>
-                    <p className="text-xs font-bold text-primary">How long will it take?</p>
-                    <p className="text-xs text-on-surface-variant">{getDurationText(trackLength)}</p>
-                  </div>
-                </div>
-
-                <Link
-                  href="/book-now"
-                  className="px-5 py-2.5 rounded-full bg-secondary text-white text-xs font-semibold hover:bg-secondary-hover transition-colors shrink-0"
-                >
-                  Book Window Slot
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* SECTION 6: TESTIMONIALS SLIDER */}
       <TestimonialsSlider />

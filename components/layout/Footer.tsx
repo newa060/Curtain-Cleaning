@@ -57,14 +57,6 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  href="/feedback"
-                  className="hover:text-secondary-container transition-colors"
-                >
-                  Customer Reviews
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/book-now"
                   className="hover:text-secondary-container transition-colors"
                 >

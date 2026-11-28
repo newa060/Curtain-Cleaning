@@ -3,7 +3,7 @@
 import React, { useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import GoogleReviewCard, { GoogleGLogo } from "@/components/GoogleReviewCard";
+import GoogleReviewCard from "@/components/GoogleReviewCard";
 
 const TESTIMONIALS = [
   {
@@ -193,19 +193,6 @@ export default function TestimonialsSlider() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
         <div className="max-w-xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-outline-variant shadow-sm mb-3">
-            <GoogleGLogo className="w-4 h-4" />
-            <span className="text-xs font-bold text-gray-800">Google Reviews</span>
-            <div className="flex items-center text-[#fbbc04]">
-              {[...Array(5)].map((_, i) => (
-                <svg key={i} className="w-3.5 h-3.5 fill-[#fbbc04]" viewBox="0 0 24 24">
-                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                </svg>
-              ))}
-            </div>
-            <span className="text-xs font-semibold text-gray-600">4.9 / 5.0</span>
-          </div>
-
           <h2 className="font-headline text-3xl lg:text-4xl font-bold text-primary">
             Real Reviews from Brisbane Homes
           </h2>
@@ -294,13 +281,6 @@ export default function TestimonialsSlider() {
       {/* Review Summary & Booking CTA Card */}
       <div className="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-primary/10 shadow-stitch flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
         <div className="space-y-1.5">
-          <div className="flex items-center justify-center md:justify-start gap-2">
-            <GoogleGLogo className="w-5 h-5 shrink-0" />
-            <span className="text-[#fbbc04] text-base font-bold tracking-wider">★★★★★</span>
-            <span className="text-xs font-bold text-primary">
-              4.9 / 5.0 Google Rating from Brisbane Residents
-            </span>
-          </div>
           <h3 className="font-headline text-xl sm:text-2xl font-bold text-primary">
             Ready to experience clean, fresh curtains?
           </h3>

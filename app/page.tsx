@@ -396,7 +396,7 @@ export default function HomePage() {
       <TestimonialsSlider />
 
       {/* SECTION 7: FAQ ACCORDION */}
-      <section className="w-full max-w-[960px] mx-auto px-4 md:px-6 py-16">
+      <section className="w-full max-w-[1240px] mx-auto px-4 md:px-6 py-16">
         <div className="text-center max-w-xl mx-auto mb-12">
           <span className="text-xs text-secondary uppercase font-semibold">COMMON QUESTIONS</span>
           <h2 className="font-headline text-3xl font-bold text-primary mt-2">Frequently Asked Questions</h2>
@@ -464,13 +464,13 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-2 pt-2">
               {[
                 "Brisbane CBD",
-                "Western Suburbs",
+                "Brisbane Western Suburbs",
                 "Brisbane Southside",
-                "Brisbane Northside",
-                "Wynnum & Bayside",
-                "Redcliffe Peninsula",
-                "Caboolture",
+                "Redcliffe",
                 "Ipswich",
+                "Wynnum",
+                "Caboolture",
+                "Gold Coast",
               ].map((sub, i) => (
                 <span key={i} className="px-4 py-2 rounded-full bg-white shadow-sm text-primary font-bold text-xs border border-primary/10">
                   {sub}
@@ -478,16 +478,8 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* View Full Locations Page CTA & Helper Box */}
-            <div className="pt-2 space-y-3">
-              <Link
-                href="/locations"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-secondary hover:bg-secondary-hover text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow transition-all duration-200 group"
-              >
-                <span>Search All 100+ Serviced Suburbs & Map</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-
+            {/* Helper Box */}
+            <div className="pt-2">
               <div className="p-4 rounded-2xl bg-white flex items-center gap-3 border border-primary/10 shadow-sm">
                 <HelpCircle className="w-5 h-5 text-secondary shrink-0" />
                 <p className="text-xs text-on-surface">

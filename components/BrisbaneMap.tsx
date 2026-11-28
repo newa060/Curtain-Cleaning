@@ -89,29 +89,28 @@ export default function BrisbaneMap({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold text-primary flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-secondary" />
-              Full Service Region (Same as Highlighted Red Area):
+              Full Service Region:
             </span>
             <span className="text-[11px] text-on-surface-variant font-medium">
-              Caboolture to Logan · Moreton Bay to Ipswich
+              Greater Brisbane, Moreton Bay, Ipswich & Gold Coast
             </span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div className="flex items-center gap-1.5 text-on-surface">
-              <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />
-              <span>Inner City & CBD</span>
-            </div>
-            <div className="flex items-center gap-1.5 text-on-surface">
-              <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />
-              <span>Northside & Caboolture</span>
-            </div>
-            <div className="flex items-center gap-1.5 text-on-surface">
-              <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />
-              <span>Southside & Logan</span>
-            </div>
-            <div className="flex items-center gap-1.5 text-on-surface">
-              <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />
-              <span>Western Suburbs & Ipswich</span>
-            </div>
+            {[
+              "Brisbane CBD",
+              "Brisbane Western Suburbs",
+              "Brisbane Southside",
+              "Redcliffe",
+              "Ipswich",
+              "Wynnum",
+              "Caboolture",
+              "Gold Coast",
+            ].map((loc, i) => (
+              <div key={i} className="flex items-center gap-1.5 text-on-surface font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />
+                <span>{loc}</span>
+              </div>
+            ))}
           </div>
         </div>
       )}

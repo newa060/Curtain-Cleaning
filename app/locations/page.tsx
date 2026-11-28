@@ -13,11 +13,14 @@ export default function LocationsPage() {
 
   const regions = [
     "All",
-    "Brisbane CBD & Inner",
-    "Northside",
-    "Southside",
+    "Brisbane CBD",
     "Western Suburbs",
-    "Bayside & Redlands",
+    "Southside",
+    "Redcliffe",
+    "Ipswich",
+    "Wynnum",
+    "Caboolture",
+    "Gold Coast",
   ];
 
   const filteredSuburbs = BRISBANE_SUBURBS.filter((s) => {
@@ -27,7 +30,11 @@ export default function LocationsPage() {
       s.region.toLowerCase().includes(searchTerm.toLowerCase());
 
     if (activeRegion === "All") return matchesSearch;
-    return matchesSearch && s.region.toLowerCase().includes(activeRegion.toLowerCase().replace(" & inner", "").replace(" & redlands", ""));
+    return (
+      matchesSearch &&
+      (s.name.toLowerCase().includes(activeRegion.toLowerCase()) ||
+        s.region.toLowerCase().includes(activeRegion.toLowerCase()))
+    );
   });
 
   return (
@@ -43,7 +50,7 @@ export default function LocationsPage() {
             Brisbane Service Locations
           </h1>
           <p className="font-body text-sm sm:text-base text-white/80 max-w-2xl mt-3 leading-relaxed">
-            Mobile on-site curtain and blind cleaning specialists servicing all of Greater Brisbane, Moreton Bay, and the Bayside directly at your door.
+            Mobile on-site curtain and blind cleaning specialists servicing Brisbane CBD, Western Suburbs, Southside, Redcliffe, Ipswich, Wynnum, Caboolture, and Gold Coast directly at your door.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-white/80">
             <div className="flex items-center gap-1.5">
@@ -53,7 +60,7 @@ export default function LocationsPage() {
             <span className="text-white/30 hidden sm:inline">•</span>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-secondary-container" />
-              <span>No travel surcharge for Greater Brisbane</span>
+              <span>No travel surcharge across our serviced areas</span>
             </div>
           </div>
         </div>
@@ -66,17 +73,17 @@ export default function LocationsPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <h2 className="font-headline text-2xl lg:text-3xl font-bold text-primary">
-                Find Your Suburb or Postcode
+                Find Your Location or Postcode
               </h2>
               <p className="text-xs sm:text-sm text-on-surface-variant mt-1">
-                Showing {filteredSuburbs.length} serviced locations across Brisbane
+                Showing {filteredSuburbs.length} serviced locations
               </p>
             </div>
             <div className="relative max-w-md w-full">
               <Search className="w-4 h-4 text-on-surface-variant absolute left-3.5 top-3.5" />
               <input
                 type="text"
-                placeholder="Search suburb name or postcode (e.g. New Farm, 4005)..."
+                placeholder="Search location or postcode (e.g. Brisbane CBD, Gold Coast, 4000)..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-full border border-primary/20 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 bg-surface/50"

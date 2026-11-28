@@ -75,8 +75,6 @@ export default function GoogleReviewCard({
   timeAgo,
   rating = 5,
   quote,
-  suburb,
-  tag,
   verified = true,
   truncateLength = 120,
 }: GoogleReviewProps) {
@@ -113,11 +111,6 @@ export default function GoogleReviewCard({
               </p>
             </div>
           </div>
-
-          {/* Google Multi-Color G Logo */}
-          <div className="shrink-0 pt-0.5">
-            <GoogleGLogo className="w-5 h-5 sm:w-6 sm:h-6" />
-          </div>
         </div>
 
         {/* Rating Stars + Blue Verified Badge */}
@@ -142,23 +135,6 @@ export default function GoogleReviewCard({
           )}
         </div>
       </div>
-
-      {/* Optional Suburb & Service Badges */}
-      {(suburb || tag) && (
-        <div className="pt-4 mt-4 border-t border-surface-dim flex items-center justify-between text-xs text-outline">
-          {suburb && (
-            <span className="flex items-center gap-1.5 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-              {suburb}
-            </span>
-          )}
-          {tag && (
-            <span className="bg-surface-container text-on-surface-variant px-2.5 py-0.5 rounded-full text-[11px] font-medium">
-              {tag}
-            </span>
-          )}
-        </div>
-      )}
     </div>
   );
 }

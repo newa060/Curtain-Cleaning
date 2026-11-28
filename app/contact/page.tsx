@@ -326,57 +326,33 @@ export default function ContactPage() {
       {/* 3. SUBURB COVERAGE HUB */}
       <section className="w-full bg-surface-container py-12 px-4 md:px-6 border-t border-primary/10">
         <div className="max-w-[1140px] mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
-            <div>
-              <span className="text-xs uppercase tracking-wider text-secondary font-semibold">
-                WHERE WE WORK
-              </span>
-              <h3 className="font-headline text-2xl font-bold text-primary mt-1">
-                Areas We Cover Across Brisbane
-              </h3>
-            </div>
-            <p className="text-xs text-on-surface-variant max-w-md">
-              We travel to residential homes and commercial premises throughout Greater Brisbane.
-            </p>
+          <div className="mb-8">
+            <span className="text-xs uppercase tracking-wider text-secondary font-semibold">
+              WHERE WE WORK
+            </span>
+            <h3 className="font-headline text-2xl font-bold text-primary mt-1">
+              Areas We Cover
+            </h3>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <div className="bg-white p-4 rounded-xl shadow-sm border border-primary/10">
-              <div className="flex items-center gap-2 mb-2 text-primary font-bold text-xs">
-                <span className="material-symbols-outlined text-base">north_east</span>
-                <h4>Brisbane North</h4>
+            {[
+              "Brisbane CBD",
+              "Brisbane Western Suburbs",
+              "Brisbane Southside",
+              "Redcliffe",
+              "Ipswich",
+              "Wynnum",
+              "Caboolture",
+              "Gold Coast",
+            ].map((name, i) => (
+              <div
+                key={i}
+                className="bg-white p-4 rounded-xl shadow-sm border border-primary/10 flex items-center justify-center text-center"
+              >
+                <h4 className="text-primary font-bold text-xs sm:text-sm">{name}</h4>
               </div>
-              <p className="text-on-surface-variant text-[11px]">
-                Ascot, Hamilton, Chermside, Clayfield, Bridgeman Downs, Sandgate, Caboolture
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-xl shadow-sm border border-primary/10">
-              <div className="flex items-center gap-2 mb-2 text-primary font-bold text-xs">
-                <span className="material-symbols-outlined text-base">south_east</span>
-                <h4>Brisbane South</h4>
-              </div>
-              <p className="text-on-surface-variant text-[11px]">
-                South Brisbane, Sunnybank, Carindale, Woolloongabba, Mount Gravatt, Logan
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-xl shadow-sm border border-primary/10">
-              <div className="flex items-center gap-2 mb-2 text-primary font-bold text-xs">
-                <span className="material-symbols-outlined text-base">west</span>
-                <h4>Western Suburbs</h4>
-              </div>
-              <p className="text-on-surface-variant text-[11px]">
-                Indooroopilly, St Lucia, Toowong, Kenmore, Brookfield, Chapel Hill, Ipswich
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-xl shadow-sm border border-primary/10">
-              <div className="flex items-center gap-2 mb-2 text-primary font-bold text-xs">
-                <span className="material-symbols-outlined text-base">waves</span>
-                <h4>Inner & Bayside</h4>
-              </div>
-              <p className="text-on-surface-variant text-[11px]">
-                New Farm, Teneriffe, Kangaroo Point, Manly, Wynnum, Cleveland, Redlands
-              </p>
-            </div>
+            ))}
           </div>
 
           {/* Interactive Brisbane Coverage Map */}

@@ -9,31 +9,12 @@ import { MapPin, Search, ArrowRight, ShieldCheck, CheckCircle2, Phone } from "lu
 
 export default function LocationsPage() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [activeRegion, setActiveRegion] = useState("All");
-
-  const regions = [
-    "All",
-    "Brisbane CBD",
-    "Western Suburbs",
-    "Southside",
-    "Redcliffe",
-    "Ipswich",
-    "Wynnum",
-    "Caboolture",
-    "Gold Coast",
-  ];
 
   const filteredSuburbs = BRISBANE_SUBURBS.filter((s) => {
-    const matchesSearch =
+    return (
       s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       s.postcode.includes(searchTerm) ||
-      s.region.toLowerCase().includes(searchTerm.toLowerCase());
-
-    if (activeRegion === "All") return matchesSearch;
-    return (
-      matchesSearch &&
-      (s.name.toLowerCase().includes(activeRegion.toLowerCase()) ||
-        s.region.toLowerCase().includes(activeRegion.toLowerCase()))
+      s.region.toLowerCase().includes(searchTerm.toLowerCase())
     );
   });
 
@@ -89,24 +70,6 @@ export default function LocationsPage() {
                 className="w-full pl-10 pr-4 py-2.5 rounded-full border border-primary/20 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 bg-surface/50"
               />
             </div>
-          </div>
-
-          {/* Region Filter Chips */}
-          <div className="flex flex-wrap gap-2 pt-1 border-t border-primary/5 pt-4">
-            {regions.map((reg) => (
-              <button
-                key={reg}
-                type="button"
-                onClick={() => setActiveRegion(reg)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  activeRegion === reg
-                    ? "bg-primary text-white shadow-sm"
-                    : "bg-surface hover:bg-surface-container text-on-surface-variant border border-primary/10"
-                }`}
-              >
-                {reg}
-              </button>
-            ))}
           </div>
 
           {/* Suburb Cards Grid */}

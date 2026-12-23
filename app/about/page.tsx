@@ -60,25 +60,26 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/book-now"
-              className="inline-flex items-center justify-center font-semibold text-sm text-white bg-secondary hover:bg-secondary-hover px-8 py-3.5 rounded-full shadow-md transition-all"
+              className="inline-flex items-center justify-center gap-2 font-bold text-sm text-white bg-secondary hover:bg-secondary-hover px-8 py-3.5 rounded-full shadow-md transition-all"
             >
               Enquire Now
+              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
             </Link>
             <a
               href="#approach"
-              className="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-sm shadow-xs px-6 py-3.5 rounded-full transition-all"
+              className="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-white bg-transparent hover:bg-white/15 border-2 border-white/60 px-6 py-3 rounded-full transition-all"
             >
-              STEP BY STEP
+              Step by Step
             </a>
             <a
               href="#difference"
-              className="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-sm shadow-xs px-6 py-3.5 rounded-full transition-all"
+              className="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-white bg-transparent hover:bg-white/15 border-2 border-white/60 px-6 py-3 rounded-full transition-all"
             >
               Why People Use Us
             </a>
             <a
               href="#process"
-              className="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-sm shadow-xs px-6 py-3.5 rounded-full transition-all"
+              className="inline-flex items-center justify-center text-xs sm:text-sm font-semibold text-white bg-transparent hover:bg-white/15 border-2 border-white/60 px-6 py-3 rounded-full transition-all"
             >
               The Process
             </a>
@@ -321,13 +322,13 @@ export default function AboutPage() {
                     desc: "We check the pleats are sitting right, the fabric looks good, and walk through everything with you before we go.",
                   },
                 ].map((step, idx) => (
-                  <div key={idx} className="bg-[#FAF8F5] p-5 rounded-2xl flex flex-col justify-between hover:shadow-md transition-all border border-primary/5">
+                  <div key={idx} className="bg-[#FAF8F5] p-5 sm:p-5 rounded-2xl flex flex-col justify-between hover:shadow-md transition-all border border-primary/5">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[11px] font-bold text-secondary bg-secondary/15 px-2.5 py-0.5 rounded-full">{step.num}</span>
+                      <span className="text-xs font-bold text-secondary bg-secondary/15 px-2.5 py-0.5 rounded-full">{step.num}</span>
                       <span className="text-primary">{step.icon}</span>
                     </div>
-                    <h4 className="font-headline text-sm font-bold text-primary mb-1">{step.title}</h4>
-                    <p className="text-[11px] text-on-surface-variant leading-relaxed">{step.desc}</p>
+                    <h4 className="font-headline text-base font-bold text-primary mb-1.5">{step.title}</h4>
+                    <p className="text-xs text-on-surface-variant leading-relaxed">{step.desc}</p>
                   </div>
                 ))}
               </div>
@@ -370,6 +371,16 @@ export default function AboutPage() {
                 icon: <BadgeCheck className="w-6 h-6" />,
                 title: "Straight Pricing, No Add-Ons",
                 desc: "You get a clear quote before we start. If there are old stains we can't guarantee removal on, we tell you that upfront — not after the job.",
+              },
+              {
+                icon: <ShieldCheck className="w-6 h-6" />,
+                title: "Fully Insured, Every Job",
+                desc: "We carry full public liability insurance on every visit. If anything unexpected happens in your home, you're covered — no grey areas.",
+              },
+              {
+                icon: <ThumbsUp className="w-6 h-6" />,
+                title: "No Dismantling Required",
+                desc: "Your curtains stay on the rail the entire time. No unclipping, no rehanging, no risk of pleats or hooks being damaged during the process.",
               },
             ].map((pillar, idx) => (
               <div key={idx} className="bg-white/[0.06] backdrop-blur-sm p-6 rounded-2xl flex flex-col sm:flex-row gap-4 items-start border border-white/15 hover:bg-white/[0.1] transition-colors">

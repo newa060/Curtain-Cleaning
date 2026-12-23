@@ -356,7 +356,7 @@ export default function ContactPage() {
           </div>
 
           {/* Interactive Brisbane Coverage Map */}
-          <BrisbaneMap height="420px" showCardHeader={true} />
+          <BrisbaneMap aspectRatio="45%" showCardHeader={true} />
         </div>
       </section>
 

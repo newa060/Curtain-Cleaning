@@ -63,21 +63,23 @@ export default function BlogPage() {
       </section>
 
       {/* 2. CATEGORY FILTER TOOLBAR */}
-      <section className="relative z-10 -mt-7 w-full max-w-[1240px] mx-auto px-4 md:px-6">
-        <div className="bg-white rounded-full p-2 shadow-md flex items-center justify-center gap-2 overflow-x-auto border border-primary/10 scrollbar-none max-w-md mx-auto">
-          {filterCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-6 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
-                activeCategory === cat.id
-                  ? "bg-primary text-white shadow-md"
-                  : "bg-surface text-on-surface-variant hover:text-primary hover:bg-surface-container"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+      <section className="relative z-10 -mt-7 w-full px-4 md:px-6">
+        <div className="max-w-md mx-auto overflow-x-auto scrollbar-none">
+          <div className="bg-white rounded-full p-2 shadow-md flex items-center gap-2 border border-primary/10 w-max min-w-full">
+            {filterCategories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
+                  activeCategory === cat.id
+                    ? "bg-primary text-white shadow-md"
+                    : "bg-surface text-on-surface-variant hover:text-primary hover:bg-surface-container"
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 

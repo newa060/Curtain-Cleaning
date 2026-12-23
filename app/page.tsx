@@ -22,109 +22,139 @@ export default function HomePage() {
   return (
     <div className="flex flex-col w-full">
       {/* SECTION 1: HERO SECTION */}
-      <section className="relative w-full py-8 lg:py-16">
-        {/* Background Image — full screen width */}
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/hero-bg.jpg"
-            alt="Curtain cleaning background"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/40 via-white/20 to-transparent"></div>
+      <section className="relative w-full">
+        {/* ── BACKGROUND IMAGE AREA (copy + buttons only on mobile) ── */}
+        <div className="relative w-full py-10 lg:py-16">
+          {/* Background Image */}
+          <div className="absolute inset-0 -z-10">
+            <Image
+              src="/hero-bg.jpg"
+              alt="Curtain cleaning background"
+              fill
+              priority
+              className="object-cover object-center"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/70 to-white/55 lg:bg-gradient-to-r lg:from-white/60 lg:via-white/30 lg:to-transparent"></div>
+          </div>
 
+          <div className="relative w-full max-w-[1240px] mx-auto px-4 md:px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+              {/* Left Column: Copy & Actions */}
+              <div className="lg:col-span-6 flex flex-col items-start gap-4">
+                {/* Trust badge */}
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-primary/15 text-on-surface text-xs font-semibold shadow-sm backdrop-blur-md">
+                  <span className="text-secondary tracking-widest text-xs">★★★★★</span>
+                  <span className="text-primary font-bold">5-Star Rated · Brisbane Locals</span>
+                </div>
+
+                {/* Headline */}
+                <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl text-primary tracking-tight leading-[1.1]">
+                  Curtain Cleaning Brisbane
+                </h1>
+
+                {/* Supporting Paragraph */}
+                <p className="font-body text-sm sm:text-base text-on-surface max-w-xl leading-relaxed">
+                  We clean your curtains right where they hang — no taking them down, no trips to the dry cleaner. Steam cleaned, dried, and back to looking great, all in one visit.
+                </p>
+
+                {/* CTAs */}
+                <div className="flex items-center gap-3 pt-1 w-full sm:w-auto">
+                  <Link
+                    href="/book-now"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-secondary text-white font-bold text-sm hover:bg-secondary-hover shadow-md transition-all duration-200"
+                  >
+                    <span>Enquire Now</span>
+                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                  </Link>
+                  <a
+                    href="tel:0405849841"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border-2 border-primary bg-white/95 text-primary font-bold text-sm hover:bg-primary hover:text-white shadow-sm transition-all duration-200"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>Call Now</span>
+                  </a>
+                </div>
+
+                {/* Key Benefits */}
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-1 w-full text-xs">
+                  {[
+                    { icon: "check_circle", label: "Cleaned while hanging" },
+                    { icon: "check_circle", label: "Safe for silks & sheers" },
+                    { icon: "check_circle", label: "Dry in 2–4 hours" },
+                  ].map((b) => (
+                    <div
+                      key={b.label}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-primary/15 shadow-xs text-on-surface"
+                    >
+                      <span className="material-symbols-outlined text-secondary text-base">{b.icon}</span>
+                      <span className="font-semibold text-primary">{b.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Column: Booking Form — desktop only (mobile form is below) */}
+              <div className="hidden lg:block lg:col-span-6 w-full">
+                <div className="bg-white rounded-3xl shadow-xl border border-primary/10 overflow-hidden">
+                  <div className="bg-surface-tinted px-8 py-5 border-b border-primary/10">
+                    <h3 className="font-headline text-xl font-bold text-primary">Request a Booking</h3>
+                    <p className="text-xs text-on-surface-variant mt-0.5">We'll confirm the same day — no payment needed now.</p>
+                  </div>
+                  <div className="p-6 sm:p-8">
+                    <BookingForm />
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
         </div>
-        <div className="relative w-full max-w-[1240px] mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left Column: Copy & Actions */}
-            <div className="lg:col-span-6 flex flex-col items-start gap-5 relative">
-              {/* Ambient soft glow: keeps photo clearly visible while ensuring text contrast */}
-              <div className="absolute -inset-4 sm:-inset-6 -z-10 rounded-3xl bg-gradient-to-r from-white/60 via-white/40 to-transparent backdrop-blur-[2px] pointer-events-none"></div>
-              {/* Trust badge pill */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-primary/15 text-on-surface text-xs font-semibold shadow-sm backdrop-blur-md">
-                <span className="text-secondary tracking-widest text-xs">★★★★★</span>
-                <span className="text-primary font-bold">5-Star Rated · Brisbane Locals</span>
-              </div>
 
-              {/* Headline */}
-              <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl text-primary font-bold tracking-tight text-balance leading-[1.1] drop-shadow-[0_2px_8px_rgba(255,255,255,0.95)]">
-                Curtain Cleaning Brisbane
-              </h1>
-
-              {/* Supporting Paragraph */}
-              <p className="font-body text-base sm:text-lg text-primary font-semibold max-w-xl leading-relaxed drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]">
-                We clean your curtains right where they hang — no taking them down, no trips to the dry cleaner. Steam cleaned, dried, and back to looking great, all in one visit.
-              </p>
-
-              {/* Dual CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
-                <Link
-                  href="/book-now"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-secondary text-white font-semibold text-sm hover:bg-secondary-hover shadow-md transition-all duration-200"
-                >
-                  <span>Enquire Now</span>
-                  <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                </Link>
-                <a
-                  href="tel:0405849841"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border-2 border-primary bg-white/95 text-primary font-bold text-sm hover:bg-primary hover:text-white shadow-sm backdrop-blur-md transition-all duration-200"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Call Now</span>
-                </a>
-              </div>
-
-              {/* Key Benefits Checkmarks */}
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-3 w-full text-xs sm:text-sm">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-primary/15 shadow-xs text-on-surface">
-                  <span className="material-symbols-outlined text-secondary text-base font-bold">check_circle</span>
-                  <span className="font-semibold text-primary">Cleaned while hanging</span>
-                </div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-primary/15 shadow-xs text-on-surface">
-                  <span className="material-symbols-outlined text-secondary text-base font-bold">check_circle</span>
-                  <span className="font-semibold text-primary">Safe for silks & sheers</span>
-                </div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-primary/15 shadow-xs text-on-surface">
-                  <span className="material-symbols-outlined text-secondary text-base font-bold">check_circle</span>
-                  <span className="font-semibold text-primary">Dry in 2–4 hours</span>
-                </div>
-              </div>
+        {/* ── MOBILE-ONLY BOOKING FORM (below the photo, clean white background) ── */}
+        <div className="lg:hidden w-full bg-white border-t border-primary/10 shadow-md">
+          <div className="max-w-[1240px] mx-auto px-4 py-8">
+            <div className="mb-5">
+              <h3 className="font-headline text-xl font-bold text-primary">Request a Booking</h3>
+              <p className="text-xs text-on-surface-variant mt-1">We'll confirm the same day — no payment needed now.</p>
             </div>
-
-            {/* Right Column: Booking Form */}
-            <div className="lg:col-span-6 w-full">
-              <div className="bg-white rounded-3xl shadow-xl border border-primary/10 overflow-hidden">
-                <div className="bg-surface-tinted px-8 py-5 border-b border-primary/10">
-                  <h3 className="font-headline text-xl font-bold text-primary">Request a Booking</h3>
-                  <p className="text-xs text-on-surface-variant mt-0.5">We'll confirm the same day — no payment needed now.</p>
-                </div>
-                <div className="p-6 sm:p-8">
-                  <BookingForm />
-                </div>
-              </div>
-            </div>
+            <BookingForm />
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: WARM TAUPE/SAND PANEL ("Why Professional Curtain Cleaning Matters") */}
+      {/* SECTION 2: WHY IT MATTERS */}
       <section className="w-full bg-[#1B3C59] text-white py-16 lg:py-24 my-6">
-        <div className="w-full max-w-[1240px] mx-auto px-4 md:px-6">
-          {/* Header */}
-          <div className="max-w-3xl mb-12">
-            <span className="text-xs uppercase tracking-wider text-[#FFA877] font-bold">WHY IT MATTERS</span>
-            <h2 className="font-headline text-3xl lg:text-5xl font-bold text-white mt-2">
-              Your Curtains Collect More Than You Think
-            </h2>
-            <p className="font-body text-base sm:text-lg text-white/85 mt-3 leading-relaxed">
-              Curtains trap dust, allergens, cooking smells and moisture every single day. In Brisbane's humidity, that buildup happens faster than most people realise.
-            </p>
-          </div>
+        <div className="w-full max-w-[1240px] mx-auto px-4 md:px-6 space-y-8">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left 6-Grid items */}
+          {/* Row 1: Heading (left) + 4 cards (right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            {/* Left: heading + image */}
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              <div>
+                <span className="text-xs uppercase tracking-wider text-[#FFA877] font-bold">WHY IT MATTERS</span>
+                <h2 className="font-headline text-3xl lg:text-4xl font-bold text-white mt-2">
+                  Your Curtains Collect More Than You Think
+                </h2>
+                <p className="font-body text-sm sm:text-base text-white/80 mt-3 leading-relaxed">
+                  Curtains trap dust, allergens, cooking smells and moisture every single day. In Brisbane's humidity, that buildup happens faster than most people realise.
+                </p>
+              </div>
+
+              <div className="relative rounded-2xl overflow-hidden w-full shadow-lg" style={{aspectRatio: "16/10"}}>
+                <Image
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3hk0BeHQJ62pU7MHAgo-inOu0V78Hds7WgSOnl0dSYN8W1XUK7ASV-HD8tZhXqQJH3ogdasB4Vu6lfkvWcXcaDO4SmbBuosIK-5evsum13TGvBWMKqAkQW9KYYA8hCYwNTYRSoA1qX3b2olQ-NlclPERf_WP6HQ7G2FGsux4Fr1ce-bPjHYvGmMf79Htjj2adQTBKFvY4XHosgWuwF-cHxwLn45gQYXYJZ5JV9v_7HD_v7wlebcRxCw"
+                  alt="Sun-drenched Brisbane living room with natural linen sheer curtains"
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-black/10"></div>
+              </div>
+            </div>
+
+            {/* Right: 6 problem cards in 2-col grid */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
@@ -167,29 +197,19 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-
-            {/* Right Column: Living Room Image + Subtropical Standard Callout */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/4] shadow-lg">
-                <Image
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3hk0BeHQJ62pU7MHAgo-inOu0V78Hds7WgSOnl0dSYN8W1XUK7ASV-HD8tZhXqQJH3ogdasB4Vu6lfkvWcXcaDO4SmbBuosIK-5evsum13TGvBWMKqAkQW9KYYA8hCYwNTYRSoA1qX3b2olQ-NlclPERf_WP6HQ7G2FGsux4Fr1ce-bPjHYvGmMf79Htjj2adQTBKFvY4XHosgWuwF-cHxwLn45gQYXYJZ5JV9v_7HD_v7wlebcRxCw"
-                  alt="Sun-drenched luxury Brisbane open-plan living room with natural linen sheer curtains framing open sliding doors"
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-black/15"></div>
-              </div>
-              <div className="p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border-l-4 border-[#C8643B] border-t border-r border-b border-white/15 shadow-sm space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#FFA877] uppercase tracking-wider">
-                  <span className="material-symbols-outlined text-sm">shield</span>
-                  <span>SAFE FOR BRISBANE HOMES</span>
-                </div>
-                <p className="text-xs text-white/85 leading-relaxed">
-                  We use a gentle sanitising rinse that's safe for kids and pets — no harsh chemicals, no sticky residue left behind.
-                </p>
-              </div>
-            </div>
           </div>
+
+          {/* Row 2: Callout — full width */}
+          <div className="p-5 rounded-2xl bg-white/[0.08] backdrop-blur-md border-l-4 border-[#C8643B] border-t border-r border-b border-white/15 shadow-sm flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#FFA877] uppercase tracking-wider shrink-0">
+              <span className="material-symbols-outlined text-sm">shield</span>
+              <span>SAFE FOR BRISBANE HOMES</span>
+            </div>
+            <p className="text-xs text-white/85 leading-relaxed sm:border-l sm:border-white/20 sm:pl-4">
+              We use a gentle sanitising rinse that's safe for kids and pets — no harsh chemicals, no sticky residue left behind.
+            </p>
+          </div>
+
         </div>
       </section>
 
@@ -447,54 +467,63 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 8: SERVICE AREA CHIPS & MAP CARD */}
-      <section className="w-full max-w-[1240px] mx-auto px-4 md:px-6 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Suburb Chips & Copy */}
-          <div className="lg:col-span-6 space-y-4">
-            <div>
-              <span className="text-xs text-secondary uppercase font-semibold">LOCAL COVERAGE</span>
-              <h2 className="font-headline text-3xl font-bold text-primary mt-2">Serving Greater Brisbane & Surrounds</h2>
-              <p className="text-xs text-on-surface-variant mt-3 leading-relaxed">
-                We come to you. Our van is kitted out with everything needed for the job — no drop-offs, no pick-ups, just one visit from us.
-              </p>
-            </div>
+      {/* SECTION 8: SERVICE AREA */}
+      <section className="w-full bg-white border-t border-b border-primary/10 py-16 lg:py-20">
+        <div className="w-full max-w-[1240px] mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-            {/* Suburb selection chips */}
-            <div className="flex flex-wrap gap-2 pt-2">
-              {[
-                "Brisbane CBD",
-                "Brisbane Western Suburbs",
-                "Brisbane Southside",
-                "Redcliffe",
-                "Ipswich",
-                "Wynnum",
-                "Caboolture",
-                "Gold Coast",
-              ].map((sub, i) => (
-                <span key={i} className="px-4 py-2 rounded-full bg-white shadow-sm text-primary font-bold text-xs border border-primary/10">
-                  {sub}
-                </span>
-              ))}
-            </div>
+            {/* Left: copy + chips + helper */}
+            <div className="lg:col-span-5 space-y-5">
+              <div>
+                <span className="text-xs text-secondary uppercase font-semibold tracking-wider">LOCAL COVERAGE</span>
+                <h2 className="font-headline text-3xl lg:text-4xl font-bold text-primary mt-2">
+                  Serving Greater Brisbane &amp; Surrounds
+                </h2>
+                <p className="text-sm text-on-surface-variant mt-3 leading-relaxed">
+                  We come to you. Our van is kitted out with everything needed for the job — no drop-offs, no pick-ups, just one visit from us.
+                </p>
+              </div>
 
-            {/* Helper Box */}
-            <div className="pt-2">
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "Brisbane CBD",
+                  "Brisbane Western Suburbs",
+                  "Brisbane Southside",
+                  "Redcliffe",
+                  "Ipswich",
+                  "Wynnum",
+                  "Caboolture",
+                  "Gold Coast",
+                ].map((sub, i) => (
+                  <span key={i} className="px-4 py-2 rounded-full bg-white shadow-sm text-primary font-semibold text-xs border border-primary/10">
+                    {sub}
+                  </span>
+                ))}
+              </div>
+
               <div className="p-4 rounded-2xl bg-white flex items-center gap-3 border border-primary/10 shadow-sm">
                 <HelpCircle className="w-5 h-5 text-secondary shrink-0" />
                 <p className="text-xs text-on-surface">
                   Not sure if we cover your area? Call our Brisbane team on{" "}
-                  <a className="font-bold text-primary hover:text-secondary underline transition-colors ml-1" href="tel:0405849841">
+                  <a className="font-bold text-secondary hover:underline ml-1" href="tel:0405849841">
                     0405 849 841
                   </a>
                 </p>
               </div>
             </div>
-          </div>
 
-          {/* Map View Display */}
-          <div className="lg:col-span-6">
-            <BrisbaneMap height="400px" />
+            {/* Right: map — fills the column on desktop, full-width tall on mobile */}
+            <div className="lg:col-span-7 w-full">
+              {/* Mobile map: taller aspect ratio so it's not tiny */}
+              <div className="block lg:hidden">
+                <BrisbaneMap aspectRatio="75%" />
+              </div>
+              {/* Desktop map: shorter wide ratio to fit the column nicely */}
+              <div className="hidden lg:block">
+                <BrisbaneMap aspectRatio="62%" />
+              </div>
+            </div>
+
           </div>
         </div>
       </section>

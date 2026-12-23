@@ -26,13 +26,12 @@ export const Navbar: React.FC = () => {
       <div className="h-20 w-full max-w-[1240px] mx-auto px-4 md:px-6 flex items-center justify-between gap-3">
         {/* Logo */}
         <Link href="/" className="flex items-center group shrink-0">
-          <div className="relative w-48 sm:w-56 h-14 sm:h-16 flex items-center justify-center">
+          <div className="relative w-44 sm:w-52 h-12 sm:h-14">
             <Image
               src="/logo2.png"
               alt="Curtain Cleaning Brisbane"
-              width={256}
-              height={64}
-              className="w-full h-full object-contain group-hover:opacity-90 transition-opacity"
+              fill
+              className="object-contain object-left group-hover:opacity-90 transition-opacity"
               priority
             />
           </div>

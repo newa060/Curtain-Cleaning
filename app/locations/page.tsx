@@ -132,7 +132,7 @@ export default function LocationsPage() {
             </p>
           </div>
           <div className="pt-2">
-            <BrisbaneMap showCardHeader={false} showSuburbsList={true} height="480px" />
+            <BrisbaneMap showCardHeader={false} showSuburbsList={true} aspectRatio="50%" />
           </div>
         </section>
       </div>

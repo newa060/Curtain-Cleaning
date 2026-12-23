@@ -31,28 +31,30 @@ export default function GalleryPage() {
 
       {/* Category Filter Pills */}
       <section className="max-w-[1240px] mx-auto px-4 md:px-6 py-8">
-        <div className="flex items-center gap-2 overflow-x-auto pb-2">
-          <span className="text-xs font-semibold text-primary flex items-center gap-1 mr-2">
-            <Filter className="w-3.5 h-3.5 text-secondary" /> Filter:
-          </span>
-          {[
-            { id: "all", label: "All Works" },
-            { id: "linen", label: "Linen Sheers" },
-            { id: "sheer", label: "Voile & Lace" },
-            { id: "velvet", label: "Velvet & Drapes" },
-            { id: "before-after", label: "Before & After" },
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${activeCategory === cat.id
-                ? "bg-primary text-white shadow-sm"
-                : "bg-white text-on-surface hover:bg-surface-container border border-outline-variant"
-                }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+        <div className="overflow-x-auto scrollbar-none -mx-1 px-1">
+          <div className="flex items-center gap-2 w-max">
+            <span className="text-xs font-semibold text-primary flex items-center gap-1 mr-2 flex-shrink-0">
+              <Filter className="w-3.5 h-3.5 text-secondary" /> Filter:
+            </span>
+            {[
+              { id: "all", label: "All Works" },
+              { id: "linen", label: "Linen Sheers" },
+              { id: "sheer", label: "Voile & Lace" },
+              { id: "velvet", label: "Velvet & Drapes" },
+              { id: "before-after", label: "Before & After" },
+            ].map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap flex-shrink-0 transition-all ${activeCategory === cat.id
+                  ? "bg-primary text-white shadow-sm"
+                  : "bg-white text-on-surface hover:bg-surface-container border border-outline-variant"
+                  }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 

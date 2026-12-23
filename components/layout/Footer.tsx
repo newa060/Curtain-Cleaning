@@ -11,16 +11,13 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col md:flex-row md:flex-wrap xl:flex-nowrap xl:justify-between gap-10 xl:gap-16 pb-12 border-b border-white/10">
           {/* Col 1: Brand Info */}
           <div className="space-y-4">
-            <div className="flex items-center">
-              <div className="relative w-48 h-14 flex items-center justify-start shrink-0">
-                <Image
-                  src="/logo2.png"
-                  alt="Curtain Cleaning Brisbane"
-                  width={192}
-                  height={56}
-                  className="w-full h-full object-contain brightness-0 invert"
-                />
-              </div>
+            <div className="relative w-44 h-12 shrink-0">
+              <Image
+                src="/logo2.png"
+                alt="Curtain Cleaning Brisbane"
+                fill
+                className="object-contain object-left brightness-0 invert"
+              />
             </div>
             <p className="font-body text-sm text-white/80 leading-relaxed max-w-sm">
               Brisbane's on-site curtain cleaning specialists. We clean your
